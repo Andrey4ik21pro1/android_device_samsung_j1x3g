@@ -1,0 +1,2 @@
+add_lunch_combo lineage_j1x3g-userdebug
+add_lunch_combo lineage_j1x3g-eng

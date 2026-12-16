@@ -1,0 +1,7 @@
+import /init.j1x3g_base.rc
+
+on boot
+    #IPSec for VOLTE
+    chown root system /dev/socket
+    chmod 0775 /dev/socket
+
