@@ -32,7 +32,6 @@ PRODUCT_PACKAGES += \
     slogmodem.rc \
     smddaemon.rc \
     smd_symlink.rc \
-    sswap.rc \
     umount_service.rc \
     wcnd.rc \
     wlandutservice.rc \
