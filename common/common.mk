@@ -342,8 +342,13 @@ ADDITIONAL_DEFAULT_PROPERTIES += \
 # We have enough storage space to hold precise GC data
 PRODUCT_TAGS += dalvik.gc.type-precise
 
-# Dalvik heap config
-$(call inherit-product, frameworks/native/build/phone-hdpi-1024-dalvik-heap.mk)
+# Dalvik heap config (SM-J120H: 1GB RAM, hdpi; values from working AOKP for this device)
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapstartsize=5m \
+    dalvik.vm.heapgrowthlimit=96m \
+    dalvik.vm.heapsize=128m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapminfree=1m
 
 # Prebuilt kernel
 ifeq ($(TARGET_PREBUILT_KERNEL),)
