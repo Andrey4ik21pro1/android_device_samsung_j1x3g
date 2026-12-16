@@ -263,7 +263,7 @@ PRODUCT_PACKAGES += \
     camera.sc8830 \
     power.sc8830 \
     libcamoem \
-    lights.sc8830 \
+    lights.SC7727SE \
     hwcomposer.sc8830 \
     sprd_gsp.sc8830 \
     libGLES_android \
