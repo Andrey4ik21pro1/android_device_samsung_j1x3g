@@ -1,5 +1,5 @@
 diff --git a/include/video/sprd_img.h b/include/video/sprd_img.h
-index 955ca88..ef635b2 100644
+index a3de8c4..4c9a7c6 100644
 --- a/include/video/sprd_img.h
 +++ b/include/video/sprd_img.h
 @@ -91,6 +91,13 @@ enum sprd_flash_io_id {
