@@ -259,7 +259,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     batterysrv \
-    camera.sc8830 \
     power.sc8830 \
     libcamoem \
     lights.SC7727SE \
@@ -315,6 +314,12 @@ PRODUCT_COPY_FILES += \
     vendor/sprd/proprietaries/scx35/lib/egl/libGLES_mali.so:system/lib/egl/libGLES_mali.so \
     vendor/sprd/proprietaries/scx35/lib/hw/gralloc.sc8830.so:system/lib/hw/gralloc.sc8830.so \
     vendor/sprd/proprietaries/scx35/lib/hw/hwcomposer.sc8830.so:system/lib/hw/hwcomposer.sc8830.so
+
+# Camera: stock J120H (scx35) camera HAL and its AWB libs
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/camera.sc8830.so:system/lib/hw/camera.sc8830.so \
+    $(LOCAL_PATH)/prebuilt/libAl_Awb.so:system/lib/libAl_Awb.so \
+    $(LOCAL_PATH)/prebuilt/libAl_Awb_Sp.so:system/lib/libAl_Awb_Sp.so
 
 # RIL
 PRODUCT_COPY_FILES += \
