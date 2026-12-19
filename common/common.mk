@@ -319,7 +319,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/camera.sc8830.so:system/lib/hw/camera.sc8830.so \
     $(LOCAL_PATH)/prebuilt/libAl_Awb.so:system/lib/libAl_Awb.so \
-    $(LOCAL_PATH)/prebuilt/libAl_Awb_Sp.so:system/lib/libAl_Awb_Sp.so
+    $(LOCAL_PATH)/prebuilt/libAl_Awb_Sp.so:system/lib/libAl_Awb_Sp.so \
+    $(LOCAL_PATH)/prebuilt/libae.so:system/lib/libae.so
 
 # RIL
 PRODUCT_COPY_FILES += \
