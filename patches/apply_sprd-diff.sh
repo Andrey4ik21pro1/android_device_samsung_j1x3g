@@ -3,9 +3,9 @@
 set -e
 
 VENDOR=samsung
-DEVICE=j1x3g/common
+DEVICE=j1x3g
 
-cd ../../../../..
+cd ../../../..
 
 BASE=`pwd`
 PATCHES=$BASE/device/$VENDOR/$DEVICE/patches/sprd-diff
