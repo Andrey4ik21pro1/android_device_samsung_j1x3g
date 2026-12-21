@@ -5,7 +5,7 @@
     "revision": "cm-14.1"
   },
   {
-    "repository": "djeman/android_vendor_sprd",
+    "repository": "j1x3g-development/android_vendor_sprd",
     "target_path": "vendor/sprd",
     "revision": "cm-14.1"
   },
