@@ -31,4 +31,8 @@ PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
-# TODO: set real J120H fingerprint/build description from stock ROM
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    PRODUCT_NAME=j1x3gxx \
+    PRIVATE_BUILD_DESC="j1x3gxx-user 5.1.1 LMY47V J120HXXS0AQK1 release-keys"
+
+BUILD_FINGERPRINT := samsung/j1x3gxx/j1x3g:5.1.1/LMY47V/J120HXXS0AQK1:user/release-keys

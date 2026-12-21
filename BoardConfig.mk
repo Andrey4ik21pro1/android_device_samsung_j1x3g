@@ -293,9 +293,5 @@ endif
 # kernel
 TARGET_KERNEL_CONFIG := lineage_j1x3g_defconfig
 
-# Init
-TARGET_INIT_VENDOR_LIB := libinit_j1x3g
-TARGET_RECOVERY_DEVICE_MODULES := libinit_j1x3g
-
 # NFC: not present on j1x3g
 
