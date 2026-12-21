@@ -6,6 +6,7 @@ PLATFORM_PATH := device/samsung/j1x3g
 TARGET_ARCH := arm
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
+TARGET_NO_RECOVERY := true
 TARGET_BOARD_PLATFORM := sc8830
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
@@ -51,7 +52,6 @@ TARGET_CUSTOM_DTBTOOL := dtbToolSprd
 
 # fix this up by examining /proc/mtd on a running device
 BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2365587456
 # Reserve space for data encryption (5058330624-16384)
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 5058314240
@@ -248,50 +248,5 @@ BOARD_SEPOLICY_DIRS += \
 # build.prop
 TARGET_SYSTEM_PROP := $(PLATFORM_PATH)/system.prop
 
-# Recovery
-TARGET_RECOVERY_DEVICE_DIRS := $(PLATFORM_PATH)
-TARGET_RECOVERY_FSTAB := $(PLATFORM_PATH)/recovery/recovery.fstab
-
-#######################################################
-# TWRP
-RECOVERY_VARIANT := twrp
-
-# Display
-TW_THEME := portrait_mdpi
-TARGET_RECOVERY_PIXEL_FORMAT := "ABGR_8888"
-RECOVERY_GRAPHICS_FORCE_SINGLE_BUFFER := true
-TW_MAX_BRIGHTNESS := 255
-TW_DEFAULT_BRIGHTNESS := 255
-
-# Storage
-RECOVERY_SDCARD_ON_DATA := true
-
-# Keys
-BOARD_CUSTOM_RECOVERY_KEYMAPPING := ../../$(PLATFORM_PATH)/recovery/recovery_keys.c
-BOARD_HAS_NO_SELECT_BUTTON := true
-
-# Crypto.
-TW_INCLUDE_CRYPTO := true
-
-# Misc.
-TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
-TW_NO_REBOOT_BOOTLOADER := true
-TW_HAS_DOWNLOAD_MODE := true
-TW_NO_EXFAT_FUSE := true
-TW_NEW_ION_HEAP := true
-TW_MTP_DEVICE := "/dev/mtp_usb"
-TW_EXCLUDE_SUPERSU := true
-TW_EXCLUDE_TWRPAPP := true
-TW_CUSTOM_CPU_TEMP_PATH := "/sys/devices/virtual/thermal/thermal_zone1/temp"
-BOARD_RECOVERY_SWIPE := true
-
-# twrp recovery fstab
-ifeq ($(RECOVERY_VARIANT), twrp)
-PRODUCT_COPY_FILES += $(PLATFORM_PATH)/recovery/twrp.fstab:recovery/root/etc/twrp.fstab
-endif
-
 # kernel
 TARGET_KERNEL_CONFIG := lineage_j1x3g_defconfig
-
-# NFC: not present on j1x3g
-

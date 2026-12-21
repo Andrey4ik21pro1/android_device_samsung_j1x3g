@@ -211,9 +211,6 @@ on post-fs-data
     restorecon /data/log
     restorecon /data/anr
 
-    # NFC: not present on j1x3g
-    # (removed /data/nfc creation)
-
     # MTP device permission
     chmod 0660 /dev/mtp_usb
     chown system mtp /dev/mtp_usb
