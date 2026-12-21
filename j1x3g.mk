@@ -329,7 +329,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ril/vendor/libsec-ril.so:system/lib/libsec-ril.so \
     $(LOCAL_PATH)/ril/vendor/libsec-ril-dsds.so:system/lib/libsec-ril-dsds.so
 
-# TODO(j1x3g): verify RIL class (SC7730SERIL vs SlteRIL)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.ril_class=SlteRIL
 
