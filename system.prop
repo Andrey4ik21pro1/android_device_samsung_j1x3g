@@ -51,8 +51,7 @@ ro.modem.w.runnv_size=0x60000
 ro.modem.wcn.enable=1
 ro.modem.wcn.diag=/dev/slog_wcn
 camera.disable_zsl_mode=1
-# TODO(j1x3g): FM radio deferred
-#ro.digital.fm.support=1
+ro.digital.fm.support=1
 ro.config.ksm.support=true
 
 #zram config
@@ -103,8 +102,6 @@ persist.sys.support.vt=false
 persist.support.oplpnn=true
 persist.support.cphsfirst=false
 lmk.autocalc=false
-# TODO(j1x3g): FM radio deferred
-#use_brcm_fm_chip=true
 ro.build.scafe=capuccino
 ro.build.scafe.size=short
 ro.build.scafe.cream=white

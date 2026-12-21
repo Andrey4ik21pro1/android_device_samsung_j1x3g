@@ -223,8 +223,7 @@ WIFI_DRIVER_MODULE_PATH     := "/system/lib/modules/sprdwl.ko"
 WIFI_DRIVER_MODULE_NAME     := "sprdwl"
 
 # FM
-# TODO(j1x3g): FM radio deferred (needs kernel/DTS rebuild, wcnd, FMRadio)
-#BOARD_HAVE_SPRD_FM := true
+BOARD_HAVE_SPRD_FM := true
 
 # Include an expanded selection of fonts
 EXTENDED_FONT_FOOTPRINT := true

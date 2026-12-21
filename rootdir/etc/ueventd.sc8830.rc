@@ -69,9 +69,8 @@
 /dev/gpsctl            0660     system  system
 /dev/ttyS*             0660     system  system
 
-# TODO(j1x3g): FM radio deferred
-#/dev/fm                 0660     system      media
-#/dev/Trout_FM           0660     system      audio
+/dev/fm                 0660     system      media
+/dev/Trout_FM           0660     system      audio
 /dev/ecompass_ctrl      0666     system      compass
 /dev/mxc622x            0666     system      input
 /dev/mmc31xx            0666     system      compass

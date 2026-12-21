@@ -177,8 +177,7 @@ on property:service.adb.root=1
 on cali
     mount_all /fstab.sc8830
     class_start cali
-    # TODO(j1x3g): FM radio deferred
-    #insmod /system/lib/modules/trout_fm.ko
+    insmod /system/lib/modules/trout_fm.ko
 
 service wcnd-cali /system/bin/wcnd
     class cali
