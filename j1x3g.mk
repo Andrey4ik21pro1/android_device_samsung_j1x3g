@@ -331,13 +331,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     vendor/sprd/proprietaries/scx35/lib/hw/fm.sc8830.so:system/lib/hw/fm.sc8830.so
 
-# Camera: stock J120H (scx35) camera HAL and its AWB libs
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/camera.sc8830.so:system/lib/hw/camera.sc8830.so \
-    $(LOCAL_PATH)/prebuilt/libAl_Awb.so:system/lib/libAl_Awb.so \
-    $(LOCAL_PATH)/prebuilt/libAl_Awb_Sp.so:system/lib/libAl_Awb_Sp.so \
-    $(LOCAL_PATH)/prebuilt/libae.so:system/lib/libae.so
-
 # RIL
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ril/vendor/libsec-ril.so:system/lib/libsec-ril.so \
