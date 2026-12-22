@@ -371,4 +371,3 @@ else
     PRODUCT_COPY_FILES += \
         $(LOCAL_KERNEL):kernel
 endif
-
