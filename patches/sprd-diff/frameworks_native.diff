@@ -138,3 +138,75 @@ index 1cef4fd..5dc22f7 100644
  
      ConsumerBase::mName = String8::format("VDS: %s", mDisplayName.string());
      mConsumer->setConsumerName(ConsumerBase::mName);
+diff --git a/services/surfaceflinger/DisplayHardware/HWC2On1Adapter.cpp b/services/surfaceflinger/DisplayHardware/HWC2On1Adapter.cpp
+index cc0dfb0..f4d5f97 100644
+--- a/services/surfaceflinger/DisplayHardware/HWC2On1Adapter.cpp
++++ b/services/surfaceflinger/DisplayHardware/HWC2On1Adapter.cpp
+@@ -26,6 +26,11 @@
+ #include <log/log.h>
+ #include <utils/Trace.h>
+ 
++#include <ui/Fence.h>
++#include <ui/GraphicBufferAllocator.h>
++#include <ui/GraphicBufferMapper.h>
++#include <ui/Rect.h>
++
+ #include <cstdlib>
+ #include <chrono>
+ #include <inttypes.h>
+@@ -2663,4 +2668,55 @@ void HWC2On1Adapter::hwc1Hotplug(int hwc1DisplayId, int connected)
+     hotplug(callbackInfo.data, displayId, static_cast<int32_t>(hwc2Connected));
+ }
+ 
++
++/*
++ * Compatibility with the stock prebuilt hwcomposer.sc8830.so, which was
++ * linked against older libui C++ symbols:
++ *   - GraphicBufferAllocator::alloc(...)
++ *   - GraphicBufferMapper::lock(..., int usage, ...)
++ *   - Fence::wait(unsigned int timeout)
++ *
++ * Keeping these in libsurfaceflinger.so lets the prebuilt HWC resolve them
++ * without replacing libui.so or using LD_SHIM_LIBS.
++ */
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_alloc(GraphicBufferAllocator* allocator,
++        uint32_t width, uint32_t height, int format, int usage,
++        const native_handle_t** handle, int* stride)
++        __asm__("_ZN7android22GraphicBufferAllocator5allocEjjiiPPK13native_handlePi");
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_alloc(GraphicBufferAllocator* allocator,
++        uint32_t width, uint32_t height, int format, int usage,
++        const native_handle_t** handle, int* stride)
++{
++    uint32_t outStride = 0;
++    status_t result = allocator->allocate(width, height,
++            static_cast<PixelFormat>(format), static_cast<uint32_t>(usage),
++            handle, &outStride, 0, "hwcomposer.sc8830");
++    if (stride != nullptr) {
++        *stride = static_cast<int>(outStride);
++    }
++    return result;
++}
++
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_lock(GraphicBufferMapper* mapper,
++        buffer_handle_t handle, int usage, const Rect& bounds, void** vaddr)
++        __asm__("_ZN7android19GraphicBufferMapper4lockEPK13native_handleiRKNS_4RectEPPv");
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_lock(GraphicBufferMapper* mapper,
++        buffer_handle_t handle, int usage, const Rect& bounds, void** vaddr)
++{
++    return mapper->lock(handle, static_cast<uint32_t>(usage), bounds, vaddr);
++}
++
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_fence_wait(Fence* fence, uint32_t timeout)
++        __asm__("_ZN7android5Fence4waitEj");
++extern "C" __attribute__((visibility("default")))
++status_t j1x3g_hwc_fence_wait(Fence* fence, uint32_t timeout)
++{
++    return fence->wait(static_cast<int>(timeout));
++}
++
+ } // namespace android
