@@ -122,6 +122,6 @@ ro.ril.gprsclass=10
 ro.adb.qemud=1
 ro.setupwizard.mode=OPTIONAL
 ro.com.google.gmsversion=7.1_r4
-ro.build.aapt.config.prefer=xhdpi
+ro.build.aapt.config.prefer=hdpi
 ro.com.android.mobiledata=false
 ro.egl.destroy_after_detach=true
