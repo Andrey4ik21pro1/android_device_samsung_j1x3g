@@ -65,7 +65,6 @@ ro.config.low_ram=false
 
 persist.sys.storage_preload=1
 
-qemu.hw.mainkeys=1
 persist.ini.connectivity.prodnv=0
 
 # SAMP_SPCM
